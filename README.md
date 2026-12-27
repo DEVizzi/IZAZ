@@ -3,9 +3,9 @@
 Ultra-fast, zero-cost personal portfolio unifying **Android Security & AI Automation Leadership** and **Creative Engineering (Procedural 3D Shorts, Pipelines & Games)**.
 
 - **Live entry links:**
-  - Security & Leadership (default): `https://devizzi.github.io/?mode=security`
-  - Creative Lab (Reels & Games): `https://devizzi.github.io/?mode=creative`
-  - Unified View: `https://devizzi.github.io/?mode=all`
+  - Security & Leadership (default): `https://devizzi.github.io/IZAZ/?mode=security`
+  - Creative Lab (Reels & Games): `https://devizzi.github.io/IZAZ/?mode=creative`
+  - Unified View: `https://devizzi.github.io/IZAZ/?mode=all`
 
 ## Quick Customization (`src/data/portfolioData.ts`)
 

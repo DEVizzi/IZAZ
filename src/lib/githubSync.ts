@@ -22,6 +22,7 @@ const EXCLUDED_REPOS = new Set([
   'iizzii/hello-world',
   'iizzii/telegram-reporter',
   'iizzii/auto-recap-studio',
+  'devizzi/izaz',
   'devizzi/devizzi.github.io',
 ]);
 
