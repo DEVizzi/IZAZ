@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#07090F"/>
+  <circle cx="220" cy="140" r="280" fill="#22D3EE" fill-opacity="0.09"/>
+  <circle cx="980" cy="510" r="300" fill="#F59E0B" fill-opacity="0.09"/>
+  <rect x="56" y="56" width="1088" height="518" rx="28" fill="#0E131F" stroke="#1E293B" stroke-width="2"/>
+  <rect x="96" y="106" width="84" height="84" rx="20" fill="#07090F" stroke="#22D3EE" stroke-width="2.5"/>
+  <text x="138" y="159" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="34" font-weight="700">IH</text>
+  <text x="206" y="146" fill="#22D3EE" font-family="monospace" font-size="20" letter-spacing="2">BENGALURU, INDIA // DUAL-MODE PORTFOLIO</text>
+  <text x="206" y="184" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="42" font-weight="700">Izaz Haque</text>
+  <text x="96" y="275" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="34" font-weight="600">Android Malware Reverse Engineering Lead</text>
+  <text x="96" y="322" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="30">&amp; AI Workflow Automation Architect</text>
+  <line x1="96" y1="370" x2="1104" y2="370" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="96" y="424" fill="#F59E0B" font-family="monospace" font-size="22">CREATIVE LAB // PROCEDURAL 3D SHORTS • BLENDER • REMOTION • GAMES</text>
+  <text x="96" y="510" fill="#10B981" font-family="monospace" font-size="22">14+ YEARS  •  17+ ENGINEERS  •  500+ APPS  •  9+ AI PIPELINES</text>
+</svg>

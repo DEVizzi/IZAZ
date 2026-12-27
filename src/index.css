@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-mode="security"] {
+  --bg-obsidian: #07090f;
+  --bg-surface: #0e131f;
+  --bg-surface-hover: #131b2c;
+  --border-subtle: rgba(148, 163, 184, 0.13);
+  --accent-primary: #22d3ee;
+  --accent-secondary: #10b981;
+  --accent-primary-rgb: 34, 211, 238;
+  --accent-secondary-rgb: 16, 185, 129;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent-border: rgba(34, 211, 238, 0.34);
+  --accent-glow: rgba(34, 211, 238, 0.18);
+}
+
+[data-mode="creative"] {
+  --accent-primary: #f59e0b;
+  --accent-secondary: #8b5cf6;
+  --accent-primary-rgb: 245, 158, 11;
+  --accent-secondary-rgb: 139, 92, 246;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.36);
+  --accent-glow: rgba(245, 158, 11, 0.18);
+}
+
+[data-mode="all"] {
+  --accent-primary: #22d3ee;
+  --accent-secondary: #f59e0b;
+  --accent-primary-rgb: 34, 211, 238;
+  --accent-secondary-rgb: 245, 158, 11;
+  --accent-soft: rgba(34, 211, 238, 0.11);
+  --accent-border: rgba(34, 211, 238, 0.32);
+  --accent-glow: rgba(34, 211, 238, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #07090f;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #07090f;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Mode-reactive design tokens */
+.accent-text {
+  color: var(--accent-primary);
+  transition: color 300ms ease;
+}
+
+.accent-secondary-text {
+  color: var(--accent-secondary);
+  transition: color 300ms ease;
+}
+
+.accent-gradient-text {
+  background: linear-gradient(110deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.accent-badge {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-primary);
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+
+.accent-btn {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #07090f;
+  transition: transform 180ms ease, box-shadow 250ms ease, filter 200ms ease;
+}
+
+.accent-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 24px var(--accent-glow);
+}
+
+.surface-card {
+  background-color: #0e131f;
+  border: 1px solid var(--border-subtle);
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease, box-shadow 250ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--accent-border);
+  background-color: #111827;
+  box-shadow: 0 10px 36px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(var(--accent-primary-rgb), 0.14);
+}
+
+/* Subtle engineering grid overlay */
+.bg-telemetry-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Scrollbar polish for horizontal mobile reels shelf */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
