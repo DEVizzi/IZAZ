@@ -19,7 +19,6 @@ interface GitHubApiRepo {
 }
 
 const EXCLUDED_REPOS = new Set([
-  'devizzi/goeserene',
   'iizzii/hello-world',
   'iizzii/telegram-reporter',
   'iizzii/auto-recap-studio',

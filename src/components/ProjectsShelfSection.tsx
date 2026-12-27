@@ -6,6 +6,7 @@ import {
   Globe,
   RefreshCw,
   Star,
+  Youtube,
 } from 'lucide-react';
 import {
   categoryLabels,
@@ -49,18 +50,14 @@ export function ProjectsShelfSection({
   const [syncState, setSyncState] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
   const [syncMessage, setSyncMessage] = useState<string>('');
 
-  // Align default shelf filter when top-level mode switches
   useEffect(() => {
     if (mode === 'security') {
       setActiveFilter('security-ai');
-    } else if (mode === 'creative') {
-      setActiveFilter('all');
     } else {
       setActiveFilter('all');
     }
   }, [mode]);
 
-  // Optional auto-refresh if explicitly toggled in config
   useEffect(() => {
     if (!siteConfig.github.autoRefreshOnLoad) return;
     let cancelled = false;
@@ -72,7 +69,7 @@ export function ProjectsShelfSection({
         }
       })
       .catch(() => {
-        // Silently stay on instant cached dataset
+        // Stay on cached dataset
       });
     return () => {
       cancelled = true;
@@ -102,7 +99,6 @@ export function ProjectsShelfSection({
           : projects
         : projects.filter((p) => p.category === activeFilter);
 
-    // Prioritize featured projects and higher stars
     return [...filtered].sort((a, b) => {
       if (Boolean(b.featured) !== Boolean(a.featured)) {
         return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
@@ -154,7 +150,7 @@ export function ProjectsShelfSection({
               >
                 iizzii
               </a>
-              , paired with highlighted indie builds.
+              , paired with live YouTube channels and indie builds.
             </p>
           </div>
 
@@ -216,7 +212,6 @@ export function ProjectsShelfSection({
                 className="surface-card surface-card-interactive flex flex-col justify-between rounded-2xl p-5"
               >
                 <div>
-                  {/* Card Top Meta */}
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${CATEGORY_BADGE_STYLES[project.category]}`}
@@ -243,7 +238,6 @@ export function ProjectsShelfSection({
                     </div>
                   </div>
 
-                  {/* Title & Description */}
                   <h3 className="mt-3 font-display text-lg font-bold text-slate-50">
                     {project.name}
                   </h3>
@@ -253,7 +247,6 @@ export function ProjectsShelfSection({
                 </div>
 
                 <div className="mt-5">
-                  {/* Topic Badges */}
                   <div className="flex flex-wrap gap-1.5">
                     {project.topics.slice(0, 4).map((topic) => (
                       <span
@@ -265,7 +258,6 @@ export function ProjectsShelfSection({
                     ))}
                   </div>
 
-                  {/* Footer Language + Actions */}
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3.5">
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300">
                       <span
@@ -276,7 +268,7 @@ export function ProjectsShelfSection({
                       {project.primaryLanguage}
                     </span>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {project.liveUrl && (
                         <button
                           type="button"
@@ -299,6 +291,19 @@ export function ProjectsShelfSection({
                             </>
                           )}
                         </button>
+                      )}
+
+                      {project.channelUrl && (
+                        <a
+                          href={project.channelUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={`Watch ${project.channelHandle ?? project.name} on YouTube`}
+                          className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-200 transition-colors hover:border-amber-400/70 hover:text-amber-100"
+                        >
+                          <Youtube className="h-3.5 w-3.5 text-amber-400" />
+                          <span>Channel</span>
+                        </a>
                       )}
 
                       {project.repoUrl && (

@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Copy,
+  Download,
   ExternalLink,
   Github,
   Linkedin,
@@ -16,13 +17,17 @@ interface FooterProps {
 }
 
 export function Footer({ mode, onModeChange, onCopyText }: FooterProps) {
+  const resumeHref = `${import.meta.env.BASE_URL}${siteConfig.resume.filename}`;
+
   const socialLinks = [
     { label: 'GitHub (DEVizzi)', href: siteConfig.links.githubDevizzi, icon: Github },
     { label: 'GitHub (iizzii)', href: siteConfig.links.githubIizzii, icon: Github },
     { label: 'LinkedIn', href: siteConfig.links.linkedin, icon: Linkedin },
     { label: 'Medium', href: siteConfig.links.medium, icon: BookOpen },
     { label: 'YouTube Fiblets', href: siteConfig.links.youtubeFiblets, icon: Youtube },
-    { label: 'YouTube Kisse', href: siteConfig.links.youtubeKisse, icon: Youtube },
+    { label: 'YouTube Fiblets Kisse', href: siteConfig.links.youtubeKisse, icon: Youtube },
+    { label: 'YouTube Out Alive', href: siteConfig.links.youtubeOutAlive, icon: Youtube },
+    { label: 'YouTube TrapBlock', href: siteConfig.links.youtubeTrapBlock, icon: Youtube },
   ];
 
   return (
@@ -40,7 +45,7 @@ export function Footer({ mode, onModeChange, onCopyText }: FooterProps) {
               Let&apos;s connect on mobile security, AI automation, or 3D builds.
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              Based in {siteConfig.location}. Reach out directly via email or switch modes to share a tailored view.
+              Based in {siteConfig.location}. Reach out via email, download the sanitized resume PDF, or share a tailored view.
             </p>
           </div>
 
@@ -61,6 +66,17 @@ export function Footer({ mode, onModeChange, onCopyText }: FooterProps) {
               <Mail className="h-4 w-4 accent-text" />
               <span>{siteConfig.email}</span>
             </a>
+
+            {siteConfig.resume.enabled && (
+              <a
+                href={resumeHref}
+                download={siteConfig.resume.filename}
+                className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-[#07090F] px-4 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-[var(--accent-border)] hover:text-white sm:text-sm"
+              >
+                <Download className="h-4 w-4 accent-text" />
+                <span>Resume PDF</span>
+              </a>
+            )}
           </div>
         </div>
 
